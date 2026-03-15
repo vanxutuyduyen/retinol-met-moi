@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Retinol: Giải Mã Hoạt Chất Vàng – SkinLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0ebe1;--bg2:#e8e1d4;--bg3:#ddd5c4;
+  --surface:#f7f4ee;--white:#fdfaf5;
+  --black:#0e0e0e;--ink:#1a1612;--ink2:#3a342c;--ink3:#6b6055;
+  --gold:#b5892a;--gold2:#d4a83c;--gold3:#ead08a;
+  --border:rgba(26,22,18,.12);--border2:rgba(26,22,18,.22);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Be Vietnam Pro','Helvetica Neue',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+
+/* TOP BAR */
+.topbar{background:var(--black);color:var(--gold3);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:10px 24px;display:flex;justify-content:center;align-items:center;gap:32px}
+.topbar span{opacity:.4}
+
+/* HEADER */
+header{background:var(--white);border-bottom:1px solid var(--border);padding:0 56px;position:sticky;top:0;z-index:100}
+.hdr{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo em{font-style:italic;font-weight:400}
+nav{display:flex;gap:36px;align-items:center}
+nav a{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-decoration:none;transition:color .2s;padding-bottom:2px}
+nav a:hover{color:var(--ink)}
+nav a.active{color:var(--ink);border-bottom:2px solid var(--gold)}
+
+/* PROGRESS */
+.prog{position:fixed;top:70px;left:0;height:2px;background:var(--gold);width:0%;z-index:99;transition:width .1s linear}
+
+/* BREADCRUMB */
+.bcwrap{max-width:1240px;margin:0 auto;padding:28px 56px 0}
+.bc{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink3);font-weight:400}
+.bc a{color:var(--ink3);text-decoration:none;transition:color .2s}
+.bc a:hover{color:var(--ink)}
+.bc span{opacity:.5}
+.bc strong{color:var(--ink);font-weight:600}
+
+/* ARTICLE HEADER */
+.ahdr{max-width:1240px;margin:0 auto;padding:22px 56px 0}
+.tagbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;margin-bottom:30px;cursor:pointer;transition:background .2s,color .2s;background:transparent}
+.tagbtn:hover{background:var(--gold);color:var(--white)}
+.atitle{font-family:var(--serif);font-size:clamp(42px,5.5vw,70px);font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-.03em;margin-bottom:34px;max-width:900px}
+.atitle em{font-style:italic;font-weight:700;color:var(--gold)}
+.author-row{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:24px;flex-wrap:wrap}
+.a-left{display:flex;align-items:center;gap:14px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink2);flex-shrink:0}
+.aname{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.verified{background:var(--gold);color:var(--white);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+.asub{font-size:12px;color:var(--ink3);margin-top:3px;font-weight:400}
+.a-right{display:flex;gap:28px;align-items:center}
+.mstat{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink3);font-weight:400}
+.mstat svg{opacity:.55}
+
+/* HERO IMAGE */
+.hero-img{max-width:1240px;margin:0 auto;padding:32px 56px 0}
+
+/* IMAGE PLACEHOLDER */
+.ph{width:100%;background:var(--bg3);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink3);font-size:13px;font-weight:500;letter-spacing:.04em;cursor:pointer;transition:background .2s;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(26,22,18,.035) 18px,rgba(26,22,18,.035) 19px)}
+.ph:hover{background:var(--bg2)}
+.ph-ico{width:40px;height:40px;border-radius:50%;background:rgba(26,22,18,.1);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.ph-txt{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;position:relative}
+.ph-sz{font-size:11px;font-weight:400;color:var(--ink3);opacity:.7;position:relative}
+
+/* BODY LAYOUT */
+.abody{max-width:1240px;margin:0 auto;padding:60px 56px 100px;display:grid;grid-template-columns:1fr 318px;gap:80px;align-items:start}
+.main{min-width:0}
+
+/* SECTION */
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:28px;height:1.5px;background:var(--gold);flex-shrink:0}
+h2.sh{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.2;color:var(--ink);letter-spacing:-.02em;margin-bottom:24px}
+.divider{width:100%;height:1px;background:var(--border);margin:60px 0}
+p.bt{font-size:15.5px;line-height:1.82;color:var(--ink2);margin-bottom:20px;font-weight:400}
+p.bt strong{color:var(--ink);font-weight:700}
+
+/* KEYWORD */
+.kw{display:inline;background:linear-gradient(120deg,rgba(181,137,42,.14),rgba(212,168,60,.2));color:var(--gold);font-weight:700;padding:1px 7px 2px;border-radius:3px;border-bottom:1.5px solid var(--gold2);white-space:nowrap;font-style:normal}
+
+/* IMAGE blocks */
+.img-full{margin:32px 0}
+.img-half{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+
+/* MECH CARDS */
+.mechs{display:flex;flex-direction:column;gap:14px;margin:28px 0 36px}
+.mc{display:flex;gap:18px;align-items:flex-start;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;transition:box-shadow .2s}
+.mc:hover{box-shadow:0 4px 20px rgba(26,22,18,.06)}
+.mc-n{flex-shrink:0;width:36px;height:36px;background:var(--ink);color:var(--gold3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;font-weight:700;margin-top:2px}
+.mc h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.mc p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.65;font-weight:400}
+
+/* CALLOUT */
+.callout{background:var(--surface);border:1px solid var(--border2);border-radius:4px;padding:28px 32px;margin:28px 0}
+.callout h4{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.callout h4::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.callout ul{list-style:none}
+.callout li{font-size:14.5px;color:var(--ink2);padding:11px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;line-height:1.65;font-weight:400}
+.callout li:last-child{border-bottom:none}
+.callout li::before{content:'→';color:var(--gold);font-size:12px;font-weight:700;margin-top:3px;flex-shrink:0}
+
+/* PRODUCT CARD */
+.prodcard{background:var(--ink);padding:40px;border-radius:4px;margin:32px 0;position:relative;overflow:hidden}
+.prodcard::after{content:'KIEHL\'S';position:absolute;top:16px;right:24px;font-family:var(--serif);font-size:56px;font-weight:800;color:rgba(234,208,138,.07);letter-spacing:.1em;pointer-events:none;user-select:none}
+.pbadge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:5px 16px;border-radius:2px;margin-bottom:20px}
+.prodcard h3{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--surface);line-height:1.28;margin-bottom:16px}
+.prodcard > p{color:rgba(247,244,238,.72);font-size:14.5px;margin-bottom:24px;font-weight:300;line-height:1.7}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.tc{background:rgba(255,255,255,.05);border:1px solid rgba(212,168,60,.25);border-radius:4px;padding:18px 14px;text-align:center;transition:border-color .2s,background .2s}
+.tc:hover{background:rgba(212,168,60,.1);border-color:rgba(212,168,60,.5)}
+.ti{width:38px;height:38px;border-radius:50%;background:rgba(212,168,60,.15);border:1px solid rgba(212,168,60,.3);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-style:italic;font-weight:700;color:var(--gold2)}
+.tc h5{font-size:12px;font-weight:700;color:var(--surface);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.tc p{font-size:12px;color:rgba(247,244,238,.55);margin:0;line-height:1.5;font-weight:300}
+.rrow{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,60,.3);border-radius:4px;margin-top:22px}
+.stars{font-size:18px;color:var(--gold2);letter-spacing:1px}
+.rscore{font-family:var(--serif);font-size:34px;font-weight:800;color:var(--gold2);line-height:1}
+.rinfo strong{font-size:13px;color:var(--surface);display:block}
+.rinfo small{font-size:12px;color:rgba(247,244,238,.5);font-weight:300}
+
+/* TABLES */
+.tw{overflow-x:auto;margin:28px 0}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:var(--ink);color:var(--gold3);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:14px 16px;text-align:left}
+.tbl td{padding:15px 16px;border-bottom:1px solid var(--border);color:var(--ink2);line-height:1.6;vertical-align:top;font-weight:400}
+.tbl tr:nth-child(even) td{background:var(--surface)}
+.tbl tr:hover td{background:rgba(181,137,42,.055);transition:background .15s}
+.bg{background:#e6f0e8;color:#1a4a20;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #a8c8b0;white-space:nowrap}
+.ba{background:#fdf3d4;color:#6b4800;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #e8d080;white-space:nowrap}
+.br{background:#faeaea;color:#7a1a1a;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #e8aaaa;white-space:nowrap}
+.wp{display:inline-block;background:var(--ink);color:var(--gold3);font-size:11px;font-weight:700;padding:4px 12px;border-radius:2px;white-space:nowrap}
+.xb{color:#8b2020;font-weight:700}
+.xm{color:var(--gold);font-weight:700}
+
+/* ROUTINE */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}
+.rcard{border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.rhead{padding:14px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.rhead.am{background:linear-gradient(135deg,#efe8d4,#e5dbc6);color:var(--gold);border-bottom:1px solid var(--border)}
+.rhead.pm{background:var(--ink);color:var(--gold2);border-bottom:1px solid rgba(212,168,60,.2)}
+.rsteps{padding:14px 20px;background:var(--white)}
+.rs{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--ink2);font-weight:400}
+.rs:last-child{border-bottom:none}
+.sn{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px}
+.sn.g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white)}
+.hl{color:var(--ink);font-weight:700}
+
+/* NOTE */
+.note{background:rgba(181,137,42,.07);border:1px solid rgba(181,137,42,.25);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:16px 20px;margin:22px 0;font-size:14px;color:var(--ink2);line-height:1.7;font-weight:400}
+
+/* FAQ */
+.faq{margin:24px 0}
+.fi{border:1px solid var(--border);border-radius:4px;margin-bottom:10px;overflow:hidden}
+.fq{background:var(--surface);padding:18px 24px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background .18s}
+.fq:hover{background:var(--bg2)}
+.fq::after{content:'+';font-size:22px;font-weight:300;color:var(--gold);transition:transform .25s;flex-shrink:0;margin-left:12px}
+.fi.open .fq::after{transform:rotate(45deg)}
+.fa{display:none;padding:20px 24px;font-size:14.5px;color:var(--ink2);line-height:1.78;background:var(--white);border-top:1px solid var(--border);font-weight:400}
+.fi.open .fa{display:block}
+
+/* CONCLUSION */
+.concl{background:var(--ink);padding:44px 48px;border-radius:4px;position:relative;overflow:hidden}
+.concl::after{content:'';position:absolute;bottom:0;right:0;width:220px;height:220px;background:radial-gradient(circle,rgba(181,137,42,.14),transparent 70%);pointer-events:none}
+.concl blockquote{font-family:var(--serif);font-size:18px;font-style:italic;font-weight:400;line-height:1.72;color:rgba(247,244,238,.88);border-left:2px solid var(--gold);padding-left:22px;margin-bottom:28px}
+.concl p{font-size:15px;color:rgba(247,244,238,.78);margin-bottom:18px;font-weight:300;line-height:1.78}
+.concl p:last-child{margin-bottom:0}
+.concl strong{color:var(--gold2)}
+
+/* TAGS */
+.tsec{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
+.tlbl{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface);color:var(--ink2);border:1px solid var(--border2);padding:7px 14px;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.tag:hover{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+
+/* CITATION */
+.cit{margin-top:24px;padding:14px 18px;background:var(--bg2);border-radius:4px;border:1px solid var(--border);font-size:12px;color:var(--ink3);font-style:italic;line-height:1.65;font-weight:400}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:88px}
+.sbb{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.sbh{background:var(--ink);color:var(--gold3);padding:13px 18px;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.sbd{padding:16px 18px;background:var(--white)}
+.toc{list-style:none}
+.toc a{display:flex;align-items:flex-start;gap:9px;padding:8px 0;text-decoration:none;font-size:13px;font-weight:400;color:var(--ink2);border-bottom:1px solid var(--border);transition:color .18s;line-height:1.42}
+.toc li:last-child a{border-bottom:none}
+.toc a:hover{color:var(--ink);font-weight:600}
+.tn{flex-shrink:0;font-size:10px;font-weight:800;color:var(--gold);margin-top:2px;min-width:14px}
+.sb-prod{background:var(--ink);border-radius:4px;overflow:hidden;margin-bottom:20px;border:1px solid rgba(181,137,42,.25)}
+.sp-img{height:160px;background:linear-gradient(145deg,#1e1a14,#0e0e0e);display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(181,137,42,.2)}
+.bottle{width:68px;height:108px;background:rgba(247,244,238,.1);border:1px solid rgba(212,168,60,.35);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.btxt{font-family:var(--serif);font-size:9px;font-weight:700;color:rgba(247,244,238,.88);letter-spacing:.1em;text-align:center;line-height:1.3;padding:0 6px}
+.bline{width:75%;height:1px;background:rgba(212,168,60,.4)}
+.sp-body{padding:20px}
+.sp-body h4{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--surface);margin-bottom:8px;line-height:1.35}
+.sp-body p{font-size:12px;color:rgba(247,244,238,.55);margin-bottom:18px;line-height:1.58;font-weight:300}
+.sbtn{display:block;width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--white);text-align:center;padding:12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-radius:3px;text-decoration:none;transition:opacity .18s}
+.sbtn:hover{opacity:.88}
+.fact{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;gap:12px}
+.fact:last-child{border-bottom:none}
+.fl{font-size:12px;color:var(--ink3);font-weight:400}
+.fv{color:var(--ink);font-weight:600;text-align:right;font-size:13px}
+.fv.g{color:var(--gold)}
+.fv.s{color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--black);color:var(--surface);padding:60px 56px 36px}
+.fi2{max-width:1240px;margin:0 auto}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:40px;border-bottom:1px solid rgba(181,137,42,.18);gap:48px;flex-wrap:wrap}
+.fb h3{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--surface);margin-bottom:10px}
+.fb h3 em{font-style:italic;font-weight:400;color:var(--gold2)}
+.fb p{font-size:13px;color:rgba(247,244,238,.45);line-height:1.65;font-weight:300;max-width:280px;margin:0}
+.fc h4{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.fc a{display:block;font-size:13px;color:rgba(247,244,238,.6);text-decoration:none;margin-bottom:9px;font-weight:400;transition:color .18s}
+.fc a:hover{color:var(--gold2)}
+.fbot{padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fbot p{font-size:12px;color:rgba(247,244,238,.3);margin:0;font-weight:300}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  header,.bcwrap,.ahdr,.hero-img,footer{padding-left:24px;padding-right:24px}
+  .abody{grid-template-columns:1fr;gap:48px;padding:40px 24px 72px}
+  .sidebar{position:static}
+  nav{display:none}
+  .atitle{font-size:clamp(36px,8vw,50px)}
+  .rgrid{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr}
+  .img-half{grid-template-columns:1fr}
+  .ft{flex-direction:column;gap:32px}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<div class="topbar">
+  Miễn phí vận chuyển cho đơn hàng từ 500.000đ
+  <span>·</span>
+  Tư vấn skincare miễn phí
+</div>
+
+<header>
+  <div class="hdr">
+    <a href="#" class="logo">Skin<em>Lab</em></a>
+    <nav>
+      <a href="#">Skincare</a>
+      <a href="#">Thương Hiệu</a>
+      <a href="#" class="active">Review</a>
+      <a href="#">Hướng Dẫn</a>
+      <a href="#">Shop</a>
+    </nav>
+  </div>
+</header>
+
+<div class="bcwrap">
+  <nav class="bc">
+    <a href="#">Trang chủ</a><span>/</span>
+    <a href="#">Review</a><span>/</span>
+    <a href="#">Retinol</a><span>/</span>
+    <strong>Review Retinol</strong>
+  </nav>
+</div>
+
+<div class="ahdr">
+  <div style="margin-top:22px">
+    <button class="tagbtn">+ Review Sản Phẩm</button>
+  </div>
+  <h1 class="atitle">
+    <em>Review Retinol</em>: Giải Mã "Hoạt Chất Vàng" Chống Lão Hóa Và Giải Pháp Micro-Dose Từ Kiehl's
+  </h1>
+  <div class="author-row">
+    <div class="a-left">
+      <div class="avatar">N</div>
+      <div>
+        <div class="aname">Dr. Nguyễn Lan Anh — Dermatologist <span class="verified">Đã Xác Minh</span></div>
+        <div class="asub">Cập nhật: 10 tháng 3, 2026 &nbsp;·&nbsp; Đã xác minh bởi chuyên gia da liễu</div>
+      </div>
+    </div>
+    <div class="a-right">
+      <div class="mstat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        10 phút đọc
+      </div>
+      <div class="mstat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        24.5k lượt xem
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-img">
+  <div class="ph" style="height:460px">
+    <div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+    <div class="ph-txt">Ảnh bìa bài viết</div>
+    <div class="ph-sz">Khuyến nghị: 1200 × 630px</div>
+  </div>
+</div>
+
+<div class="abody">
+<main class="main">
+
+  <!-- 01 -->
+  <section class="reveal" id="s1">
+    <div class="eyebrow">01 — Cơ Chế</div>
+    <h2 class="sh">Cơ Chế Sinh Học Đằng Sau Khả Năng "Đảo Ngược" Thời Gian</h2>
+    <p class="bt">Để hiểu tại sao mọi bài <span class="kw">review retinol</span> đều ca ngợi hoạt chất này, chúng ta cần nhìn vào cách nó tương tác với tế bào da ở cấp độ phân tử. Khác với các dưỡng chất thông thường chỉ tác động bề mặt, Retinol — một dẫn xuất của Vitamin A — có khả năng thẩm thấu sâu vào lớp biểu bì và thực sự thay đổi hành vi của tế bào.</p>
+    <div class="img-full"><div class="ph" style="height:300px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Sơ đồ cơ chế Retinol tác động da</div><div class="ph-sz">800 × 450px</div></div></div>
+    <div class="mechs">
+      <div class="mc"><div class="mc-n">1</div><div><h4>Tăng tốc độ luân chuyển tế bào (Cell Turnover)</h4><p>Thông thường, da mất 28 ngày để tái tạo hoàn toàn. Retinol rút ngắn chu kỳ này, đẩy các tế bào mới khỏe mạnh lên bề mặt nhanh hơn, giúp mờ thâm và đều màu da tự nhiên.</p></div></div>
+      <div class="mc"><div class="mc-n">2</div><div><h4>Kích thích tổng hợp Collagen &amp; Elastin</h4><p>Hoạt động như một "tổng chỉ huy", Retinol ra lệnh cho các nguyên bào sợi (fibroblasts) sản sinh thêm mạng lưới nâng đỡ da, giúp làm mờ nếp nhăn từ sâu bên trong.</p></div></div>
+      <div class="mc"><div class="mc-n">3</div><div><h4>Ức chế Enzyme Tyrosinase</h4><p>Giúp làm mờ các đốm sắc tố, nám, tàn nhang — cho làn da đều màu và sáng mịn hơn rõ rệt sau quá trình sử dụng dài hạn.</p></div></div>
+    </div>
+    <div class="cit"><strong>Nguồn:</strong> Mukherjee S. et al. (2006). "Retinoids in the treatment of skin aging". Clinical Interventions in Aging. | Kligman AM (1986). JAAD.</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 02 -->
+  <section class="reveal" id="s2">
+    <div class="eyebrow">02 — Thách Thức</div>
+    <h2 class="sh">Những Thách Thức Khi Đưa Retinol Vào Routine</h2>
+    <p class="bt">Dù mạnh mẽ, điều mà ít bài <span class="kw">review retinol</span> nào nói thẳng là hiện tượng <strong>"Retinol Burn"</strong> — khi hàng rào bảo vệ da bị tổn thương do dùng sai nồng độ hoặc tần suất quá cao.</p>
+    <div class="img-half">
+      <div class="ph" style="height:220px"><div class="ph-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh da bị kích ứng</div><div class="ph-sz">600 × 400px</div></div>
+      <div class="ph" style="height:220px"><div class="ph-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh da sau phục hồi</div><div class="ph-sz">600 × 400px</div></div>
+    </div>
+    <div class="callout">
+      <h4>3 thách thức lâm sàng thường gặp khi dùng Retinol</h4>
+      <ul>
+        <li><strong>Mất nước xuyên biểu bì (TEWL):</strong> Retinol làm mỏng lớp sừng tạm thời, khiến da mất ẩm nhanh, dẫn đến cảm giác căng khô và bong tróc.</li>
+        <li><strong>Độ nhạy cảm tăng cao:</strong> Da trở nên mỏng manh hơn với tia UV và ô nhiễm — kem chống nắng buổi sáng là <strong>BẮT BUỘC</strong>.</li>
+        <li><strong>Khả năng dung nạp cá nhân:</strong> Người da nhạy cảm cần bắt đầu từ nồng độ 0.01–0.025% và tần suất 1–2 lần/tuần.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 03 -->
+  <section class="reveal" id="s3">
+    <div class="eyebrow">03 — Sản Phẩm</div>
+    <h2 class="sh">Kiehl's Micro-Dose: Công Nghệ Xoay Chuyển Cuộc Chơi</h2>
+    <p class="bt">Sau hơn 170 năm nghiên cứu dược mỹ phẩm, Kiehl's giới thiệu <strong>Retinol Skin-Renewing Daily Micro-Dose Serum</strong> — định nghĩa lại khái niệm "retinol an toàn" theo nghĩa lâm sàng.</p>
+    <div class="img-full"><div class="ph" style="height:360px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh sản phẩm Kiehl's Retinol Micro-Dose</div><div class="ph-sz">800 × 500px</div></div></div>
+    <div class="prodcard">
+      <div class="pbadge">Kiehl's Since 1851</div>
+      <h3>Retinol Skin-Renewing<br>Daily Micro-Dose Serum</h3>
+      <p>Công nghệ giải phóng hoạt chất chính xác đến từng micromet — hiệu quả tối đa, kích ứng tối thiểu. Dùng được hàng ngày.</p>
+      <div class="trio">
+        <div class="tc"><div class="ti">R</div><h5>Retinol</h5><p>Hiệu quả tối đa trên nếp nhăn và kết cấu da</p></div>
+        <div class="tc"><div class="ti">C</div><h5>Ceramides</h5><p>Gắn kết tế bào, ngăn khô da sau retinol</p></div>
+        <div class="tc"><div class="ti">P</div><h5>Peptide</h5><p>Tăng cường cấu trúc lớp biểu bì</p></div>
+      </div>
+      <div class="rrow">
+        <div class="stars">★★★★★</div>
+        <div class="rscore">4.7</div>
+        <div class="rinfo"><strong>Đánh giá người dùng thực tế</strong><small>2.300+ reviews trên kiehls.com</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 04 -->
+  <section class="reveal" id="s4">
+    <div class="eyebrow">04 — Kết Quả Thực Tế</div>
+    <h2 class="sh">Hành Trình 8 Tuần Sử Dụng</h2>
+    <p class="bt" style="font-style:italic;color:var(--ink3)">Ghi nhận từ người dùng thực tế, da hỗn hợp thiên khô, 34 tuổi, Hà Nội — bắt đầu tháng 1/2026.</p>
+    <div class="img-full"><div class="ph" style="height:280px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh before / after 8 tuần sử dụng</div><div class="ph-sz">800 × 400px — Trước &amp; Sau</div></div></div>
+    <div class="tw">
+      <table class="tbl">
+        <thead><tr><th>Giai đoạn</th><th>Tình trạng da</th><th>Nhận xét chi tiết</th></tr></thead>
+        <tbody>
+          <tr><td><span class="wp">Tuần 1–2</span></td><td>Không kích ứng, không bong tróc</td><td>Kết cấu serum nhẹ, thấm nhanh. Da cảm giác ẩm mướt ngay sau khi thoa.</td></tr>
+          <tr><td><span class="wp">Tuần 3–4</span></td><td>Da bắt đầu có "glow" tự nhiên</td><td>Lỗ chân lông vùng cánh mũi nhỏ hơn. Kết cấu da mịn màng hơn rõ rệt.</td></tr>
+          <tr><td><span class="wp">Tuần 5–6</span></td><td>Tone da đều hơn</td><td>Thâm sau mụn bắt đầu mờ. Da khô mùa đông không còn là vấn đề nhờ ceramide.</td></tr>
+          <tr><td><span class="wp">Tuần 7–8</span></td><td>Nếp nhăn nông mờ đi</td><td>Vùng khóe mắt có cải thiện rõ. Kiên trì được đền đáp — điểm khác biệt của micro-dose.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 05 -->
+  <section class="reveal" id="s5">
+    <div class="eyebrow">05 — So Sánh</div>
+    <h2 class="sh">So Sánh Các Dạng Retinoid: Chọn Đúng Cho Làn Da</h2>
+    <div class="tw">
+      <table class="tbl">
+        <thead><tr><th>Dạng Retinoid</th><th>Hiệu lực</th><th>Kích ứng</th><th>Phù hợp với</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Retinyl Palmitate</strong></td><td>Nhẹ nhất</td><td><span class="bg">Rất thấp</span></td><td>Da cực nhạy, người mới bắt đầu</td></tr>
+          <tr><td><strong>Retinol (0.01–1%)</strong></td><td>Trung bình</td><td><span class="ba">Vừa phải</span></td><td>Hầu hết các loại da — OTC</td></tr>
+          <tr><td><strong>Retinaldehyde</strong></td><td>Khá mạnh</td><td><span class="ba">Trung bình</span></td><td>Da đã quen với retinol</td></tr>
+          <tr><td><strong>Tretinoin (Rx)</strong></td><td>Mạnh nhất</td><td><span class="br">Cao</span></td><td>Cần kê đơn bác sĩ da liễu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="img-full"><div class="ph" style="height:260px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Infographic so sánh các loại retinoid</div><div class="ph-sz">800 × 420px</div></div></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 06 -->
+  <section class="reveal" id="s6">
+    <div class="eyebrow">06 — Routine</div>
+    <h2 class="sh">Skincare Routine Chuẩn: "Bảo Vệ – Đặc Trị – Phục Hồi"</h2>
+    <p class="bt">Hiệu quả của retinol phụ thuộc 50% vào sản phẩm và 50% vào cách bạn xây dựng routine xung quanh nó.</p>
+    <div class="rgrid">
+      <div class="rcard">
+        <div class="rhead am">☀ Buổi Sáng (AM)</div>
+        <div class="rsteps">
+          <div class="rs"><span class="sn g">1</span>Sữa rửa mặt dịu nhẹ (pH 4.5–5.5)</div>
+          <div class="rs"><span class="sn g">2</span>Toner cấp ẩm (Hyaluronic Acid)</div>
+          <div class="rs"><span class="sn g">3</span>Vitamin C Serum (chống oxy hóa)</div>
+          <div class="rs"><span class="sn g">4</span>Kem dưỡng ẩm mỏng nhẹ</div>
+          <div class="rs"><span class="sn g">5</span><span class="hl">Kem chống nắng SPF 30+ (BẮT BUỘC)</span></div>
+        </div>
+      </div>
+      <div class="rcard">
+        <div class="rhead pm">🌙 Buổi Tối (PM)</div>
+        <div class="rsteps">
+          <div class="rs"><span class="sn">1</span>Tẩy trang + Sữa rửa mặt</div>
+          <div class="rs"><span class="sn">2</span>Toner cân bằng pH</div>
+          <div class="rs"><span class="sn">3</span><span class="hl">Kiehl's Retinol Micro-Dose Serum</span></div>
+          <div class="rs"><span class="sn">4</span>Kem dưỡng phục hồi (Barrier Cream)</div>
+          <div class="rs"><span class="sn">5</span>Dầu dưỡng khóa ẩm (nếu da khô)</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">⚠ <strong>Kỹ thuật "Sandwich":</strong> Khi mới bắt đầu, thoa kem dưỡng ẩm TRƯỚC, sau đó retinol, rồi dưỡng ẩm lại bên trên. Với Kiehl's Micro-Dose, bạn có thể thoa trực tiếp vì đã tích hợp sẵn ceramide và peptide phục hồi barrier.</div>
+    <div class="img-full"><div class="ph" style="height:260px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh các bước skincare routine</div><div class="ph-sz">800 × 420px</div></div></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 07 -->
+  <section class="reveal" id="s7">
+    <div class="eyebrow">07 — Kết Hợp</div>
+    <h2 class="sh">"Kẻ Thù" Của Retinol: Thành Phần Tuyệt Đối Không Kết Hợp</h2>
+    <div class="tw">
+      <table class="tbl">
+        <thead><tr><th>Thành phần</th><th>Lý do tránh</th><th>Giải pháp</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AHA/BHA (Acids)</strong></td><td><span class="xb">✗</span> pH xung đột, kích ứng mạnh, tăng TEWL</td><td>Acids sáng — Retinol tối</td></tr>
+          <tr><td><strong>Vitamin C (Ascorbic Acid)</strong></td><td><span class="xm">~</span> Mất ổn định ở pH cao, retinol bị phân hủy</td><td>Vitamin C sáng + Retinol tối</td></tr>
+          <tr><td><strong>Benzoyl Peroxide</strong></td><td><span class="xb">✗</span> Oxy hóa và phân hủy phân tử retinol</td><td>Tách hoàn toàn các buổi dùng</td></tr>
+          <tr><td><strong>Niacinamide &gt;10%</strong></td><td><span class="xm">~</span> Có thể gây đỏ và kích ứng nhẹ</td><td>Dùng nồng độ 2–5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 08 -->
+  <section class="reveal" id="s8">
+    <div class="eyebrow">08 — FAQ</div>
+    <h2 class="sh">Câu Hỏi Chuyên Sâu Về Retinol</h2>
+    <div class="faq">
+      <div class="fi"><div class="fq" onclick="tf(this)">Retinol có thực sự làm mỏng da không?</div><div class="fa">Đây là hiểu lầm phổ biến nhất. Retinol làm mỏng lớp sừng (tế bào chết), nhưng lại làm <strong>DÀY</strong> lớp biểu bì sâu bên dưới bằng cách tăng sinh tế bào. Kết quả: da khỏe hơn, dày hơn và đàn hồi tốt hơn sau dài hạn.</div></div>
+      <div class="fi"><div class="fq" onclick="tf(this)">"Retinol Purging" có phải điều bình thường không?</div><div class="fa">Có. Trong 2–4 tuần đầu, retinol đẩy nhanh chu kỳ tế bào, khiến mụn ẩn trồi lên nhanh hơn. Phân biệt với kích ứng thật: purging xuất hiện ở vùng hay mụn, không gây đỏ toàn mặt hay rát bỏng.</div></div>
+      <div class="fi"><div class="fq" onclick="tf(this)">Retinol có dùng được khi mang thai không?</div><div class="fa"><strong>Không.</strong> Tất cả dạng retinoid — kể cả retinol không kê đơn — đều cần tránh trong thai kỳ. Thay thế an toàn: <strong>Bakuchiol</strong> (chiết xuất thực vật) có cơ chế tương tự nhưng không có nguy cơ với thai nhi.</div></div>
+    </div>
+    <div class="img-full"><div class="ph" style="height:240px"><div class="ph-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="ph-txt">Ảnh minh hoạ FAQ / tư vấn da liễu</div><div class="ph-sz">800 × 380px</div></div></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONCLUSION -->
+  <section class="reveal">
+    <div class="eyebrow">Kết Luận</div>
+    <h2 class="sh">Đầu Tư Thông Minh Nhất Cho Làn Da</h2>
+    <div class="concl">
+      <blockquote>Không có thành phần skincare nào được khoa học chứng minh nhiều bằng retinol trong hơn 50 năm qua. Sai lầm lớn nhất không phải là dùng retinol — mà là dùng sai cách, sai nồng độ.</blockquote>
+      <p>Sự xuất hiện của <strong>Kiehl's Retinol Skin-Renewing Daily Micro-Dose</strong> đã định nghĩa lại câu hỏi: không còn là "Có nên dùng retinol không?" mà là "Làm thế nào để <span class="kw" style="background:rgba(181,137,42,.18);color:var(--gold2);border-color:var(--gold)">review retinol</span> này giúp làn da của tôi tốt hơn?".</p>
+      <p>Với công thức micro-dose kết hợp ceramide và peptide, đây là câu trả lời được hàng triệu người dùng toàn cầu và cộng đồng da liễu tin tưởng. Hành trình tìm kiếm vẻ đẹp không tuổi bắt đầu từ những lựa chọn thông thái — và kiên trì mỗi ngày.</p>
+    </div>
+  </section>
+
+  <!-- TAGS -->
+  <div class="tsec reveal">
+    <div class="tlbl">Từ khoá liên quan</div>
+    <div class="tags">
+      <span class="tag">#review retinol</span><span class="tag">#retinol là gì</span>
+      <span class="tag">#Kiehl's retinol</span><span class="tag">#retinol da nhạy cảm</span>
+      <span class="tag">#micro dose retinol</span><span class="tag">#chống lão hóa</span>
+      <span class="tag">#skincare routine</span><span class="tag">#vitamin A skincare</span>
+      <span class="tag">#retinol purging</span><span class="tag">#ceramide</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sbb">
+    <div class="sbh">Mục Lục</div>
+    <div class="sbd">
+      <ul class="toc">
+        <li><a href="#s1"><span class="tn">01</span>Cơ chế sinh học</a></li>
+        <li><a href="#s2"><span class="tn">02</span>Thách thức khi dùng</a></li>
+        <li><a href="#s3"><span class="tn">03</span>Kiehl's Micro-Dose</a></li>
+        <li><a href="#s4"><span class="tn">04</span>Hành trình 8 tuần</a></li>
+        <li><a href="#s5"><span class="tn">05</span>So sánh retinoid</a></li>
+        <li><a href="#s6"><span class="tn">06</span>Routine chuẩn</a></li>
+        <li><a href="#s7"><span class="tn">07</span>Kết hợp sai lầm</a></li>
+        <li><a href="#s8"><span class="tn">08</span>FAQ chuyên sâu</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sb-prod">
+    <div class="sp-img">
+      <div class="bottle">
+        <div class="btxt">KIEHL'S</div>
+        <div class="bline"></div>
+        <div class="btxt" style="font-size:7px;font-family:var(--sans);font-style:normal;letter-spacing:.05em">RETINOL<br>MICRO-DOSE</div>
+      </div>
+    </div>
+    <div class="sp-body">
+      <h4>Retinol Skin-Renewing Daily Micro-Dose Serum</h4>
+      <p>Công nghệ micro-dose — hiệu quả tối đa, kích ứng tối thiểu.</p>
+      <a href="#" class="sbtn">Xem sản phẩm</a>
+    </div>
+  </div>
+
+  <div class="sbb">
+    <div class="sbh">Quick Facts</div>
+    <div class="sbd">
+      <div class="fact"><span class="fl">Đánh giá</span><span class="fv s">★★★★★ 4.7</span></div>
+      <div class="fact"><span class="fl">Phù hợp da</span><span class="fv g">Mọi loại da</span></div>
+      <div class="fact"><span class="fl">Tần suất</span><span class="fv">Hàng ngày (PM)</span></div>
+      <div class="fact"><span class="fl">Thấy kết quả</span><span class="fv">3–4 tuần</span></div>
+      <div class="fact"><span class="fl">Thương hiệu</span><span class="fv">Kiehl's Since 1851</span></div>
+    </div>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  <div class="fi2">
+    <div class="ft">
+      <div class="fb"><h3>Skin<em>Lab</em></h3><p>Nội dung được kiểm duyệt bởi chuyên gia da liễu. Thông tin chỉ mang tính chất tham khảo.</p></div>
+      <div class="fc"><h4>Chuyên mục</h4><a href="#">Skincare Khoa Học</a><a href="#">Review Sản Phẩm</a><a href="#">Routine Builder</a><a href="#">Hỏi Chuyên Gia</a></div>
+      <div class="fc"><h4>Thương Hiệu</h4><a href="#">Kiehl's</a><a href="#">La Roche-Posay</a><a href="#">The Ordinary</a><a href="#">Paula's Choice</a></div>
+    </div>
+    <div class="fbot">
+      <p>© 2026 SkinLab Science &amp; Beauty Review. Tất cả quyền được bảo lưu.</p>
+      <p>Cố vấn: Dr. Nguyễn Lan Anh · SkinLab Research Team</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('prog').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+function tf(el){el.parentElement.classList.toggle('open')}
+</script>
+</body>
+</html>
